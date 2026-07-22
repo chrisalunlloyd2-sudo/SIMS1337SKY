@@ -3,351 +3,374 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🏙️ SIMS1337 SKYLINE - 4D City Assets</title>
+    <title>🏙️ SIMS1337SKY - 4D City Skyline</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 100%);
-            color: #ffffff;
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a3e 50%, #2a2a5e 100%);
             min-height: 100vh;
-            overflow-x: hidden;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow: hidden;
+            position: relative;
         }
         
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: 
-                radial-gradient(circle at 20% 80%, #c77dff 0%, transparent 25%),
-                radial-gradient(circle at 80% 20%, #00d9ff 0%, transparent 25%),
-                radial-gradient(circle at 50% 50%, #1a1a3e 0%, #0a0a1a 100%);
-            animation: gradientShift 10s ease-in-out infinite;
+        /* Animated Stars */
+        .stars {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                radial-gradient(2px 2px at 50px 160px, #fff, transparent),
+                radial-gradient(2px 2px at 90px 40px, #fff, transparent),
+                radial-gradient(2px 2px at 130px 80px, #fff, transparent);
+            background-size: 200px 200px;
+            animation: twinkle 5s infinite;
+            opacity: 0.3;
         }
         
-        @keyframes gradientShift {
-            0%, 100% { filter: hue-rotate(0deg); }
-            50% { filter: hue-rotate(30deg); }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.5; }
         }
         
-        .skyline {
+        /* City Skyline Container */
+        .skyline-container {
             position: absolute;
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 40vh;
+            height: 60vh;
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            gap: 20px;
+            gap: 5px;
             padding: 0 50px;
         }
         
+        /* Skyscrapers */
         .building {
-            background: linear-gradient(180deg, #2a2a4e 0%, #1a1a3e 100%);
-            border: 2px solid #00d9ff;
+            background: linear-gradient(180deg, #1a1a3e 0%, #2a2a5e 100%);
+            border: 2px solid #3a3a7e;
+            border-bottom: none;
+            position: relative;
             box-shadow: 
-                0 0 20px #00d9ff,
-                inset 0 0 30px rgba(0, 217, 255, 0.3);
-            animation: buildingGlow 3s ease-in-out infinite alternate;
+                0 0 20px rgba(0, 217, 255, 0.3),
+                inset 0 0 30px rgba(0, 0, 0, 0.5);
+            animation: glow 3s ease-in-out infinite alternate;
         }
         
-        @keyframes buildingGlow {
-            from { box-shadow: 0 0 20px #00d9ff, inset 0 0 30px rgba(0, 217, 255, 0.3); }
-            to { box-shadow: 0 0 40px #c77dff, inset 0 0 50px rgba(199, 125, 255, 0.5); }
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(0, 217, 255, 0.3); }
+            to { box-shadow: 0 0 40px rgba(0, 217, 255, 0.6); }
         }
         
-        .building:nth-child(1) { width: 80px; height: 300px; animation-delay: 0s; }
-        .building:nth-child(2) { width: 60px; height: 250px; animation-delay: 0.5s; }
-        .building:nth-child(3) { width: 100px; height: 350px; animation-delay: 1s; }
-        .building:nth-child(4) { width: 70px; height: 280px; animation-delay: 1.5s; }
-        .building:nth-child(5) { width: 90px; height: 320px; animation-delay: 2s; }
-        
+        /* Windows */
         .windows {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 5px;
-            padding: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(8px, 1fr));
+            grid-template-rows: repeat(auto-fit, minmax(12px, 1fr));
+            gap: 3px;
         }
         
         .window {
-            width: 10px;
-            height: 15px;
-            background: #ffaa00;
-            box-shadow: 0 0 10px #ffaa00;
-            animation: windowBlink 2s ease-in-out infinite;
+            background: #1a1a3e;
+            border-radius: 2px;
+            transition: all 0.3s;
         }
         
-        @keyframes windowBlink {
+        .window.lit {
+            background: #ffeb3b;
+            box-shadow: 0 0 10px #ffeb3b;
+            animation: flicker 2s infinite;
+        }
+        
+        @keyframes flicker {
             0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
+            50% { opacity: 0.7; }
         }
         
-        h1 {
-            font-size: 5rem;
-            text-transform: uppercase;
-            letter-spacing: 10px;
-            text-shadow: 
-                0 0 20px #00d9ff,
-                0 0 40px #00d9ff,
-                0 0 60px #00d9ff;
-            animation: titlePulse 2s ease-in-out infinite;
-            z-index: 10;
-        }
-        
-        @keyframes titlePulse {
-            0%, 100% { text-shadow: 0 0 20px #00d9ff, 0 0 40px #00d9ff; }
-            50% { text-shadow: 0 0 40px #c77dff, 0 0 80px #c77dff; }
-        }
-        
-        .subtitle {
-            font-size: 1.5rem;
-            color: #a0a0a0;
-            margin-top: 20px;
-            z-index: 10;
-        }
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            padding: 100px 50px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        .stat-card {
-            background: rgba(26, 26, 62, 0.8);
+        /* Player Panel */
+        .player-panel {
+            position: absolute;
+            top: 50px;
+            right: 50px;
+            background: rgba(22, 33, 62, 0.95);
             border: 2px solid #00d9ff;
             border-radius: 15px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
-            transition: transform 0.3s, box-shadow 0.3s;
+            padding: 25px;
+            min-width: 300px;
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.4);
         }
         
-        .stat-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 0 50px rgba(199, 125, 255, 0.5);
-            border-color: #c77dff;
-        }
-        
-        .stat-number {
-            font-size: 4rem;
-            font-weight: bold;
-            background: linear-gradient(135deg, #00d9ff, #c77dff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .stat-label {
-            font-size: 1.2rem;
-            color: #a0a0a0;
-            margin-top: 10px;
+        .player-panel h2 {
+            color: #00d9ff;
+            font-size: 24px;
+            margin-bottom: 20px;
             text-transform: uppercase;
             letter-spacing: 2px;
         }
         
-        .asset-showcase {
-            padding: 100px 50px;
-            background: rgba(10, 10, 26, 0.5);
-        }
-        
-        .asset-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-            max-width: 1400px;
-            margin: 50px auto 0;
-        }
-        
-        .asset-item {
-            background: rgba(26, 26, 62, 0.6);
-            border-radius: 15px;
-            overflow: hidden;
-            border: 1px solid #2a2a4e;
-            transition: all 0.3s;
-        }
-        
-        .asset-item:hover {
-            border-color: #00d9ff;
-            transform: scale(1.05);
-            box-shadow: 0 0 40px rgba(0, 217, 255, 0.4);
-        }
-        
-        .asset-preview {
-            height: 200px;
-            background: linear-gradient(135deg, #1a1a3e, #0a0a1a);
+        .player {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 5rem;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(0, 217, 255, 0.1);
+            border-radius: 10px;
+            transition: transform 0.3s;
         }
         
-        .asset-info {
-            padding: 20px;
+        .player:hover {
+            transform: scale(1.05);
+            background: rgba(0, 217, 255, 0.2);
         }
         
-        .asset-title {
-            font-size: 1.5rem;
-            color: #00d9ff;
-            margin-bottom: 10px;
+        .player-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 0 15px currentColor;
         }
         
-        .asset-desc {
-            color: #a0a0a0;
-            font-size: 0.9rem;
-            line-height: 1.6;
+        .player-info {
+            flex: 1;
         }
         
-        .cta-section {
-            padding: 100px 50px;
-            text-align: center;
-            background: linear-gradient(135deg, #1a1a3e 0%, #0a0a1a 100%);
-        }
-        
-        .cta-button {
-            display: inline-block;
-            padding: 20px 50px;
-            font-size: 1.5rem;
+        .player-name {
+            color: #fff;
             font-weight: bold;
-            text-transform: uppercase;
-            color: #ffffff;
-            background: linear-gradient(135deg, #00d9ff, #c77dff);
+            font-size: 16px;
+        }
+        
+        .player-status {
+            color: #00ff88;
+            font-size: 12px;
+        }
+        
+        /* Legend */
+        .legend {
+            position: absolute;
+            top: 350px;
+            right: 50px;
+            background: rgba(22, 33, 62, 0.95);
+            border: 2px solid #c77dff;
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 250px;
+        }
+        
+        .legend h3 {
+            color: #c77dff;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px currentColor;
+        }
+        
+        /* Control Panel */
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 900px;
+        }
+        
+        .control-btn {
+            padding: 15px 25px;
             border: none;
-            border-radius: 50px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 0 40px rgba(0, 217, 255, 0.5);
             transition: all 0.3s;
-            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
         }
         
-        .cta-button:hover {
-            transform: scale(1.1);
-            box-shadow: 0 0 60px rgba(199, 125, 255, 0.8);
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
         }
         
-        footer {
-            padding: 50px;
-            text-align: center;
-            background: #0a0a1a;
+        .btn-factory { background: linear-gradient(135deg, #ff6b6b, #ff8e8e); color: #fff; }
+        .btn-ablab { background: linear-gradient(135deg, #c77dff, #d89dff); color: #fff; }
+        .btn-tree { background: linear-gradient(135deg, #00d9ff, #33e0ff); color: #000; }
+        .btn-research { background: linear-gradient(135deg, #ffaa00, #ffb833); color: #000; }
+        .btn-secrets { background: linear-gradient(135deg, #fff, #eee); color: #000; }
+        .btn-hospital { background: linear-gradient(135deg, #ff6b6b, #ff8e8e); color: #fff; }
+        .btn-github { background: linear-gradient(135deg, #00ff88, #33ff99); color: #000; }
+        
+        /* Status Bar */
+        .status-bar {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
             color: #a0a0a0;
-            border-top: 2px solid #1a1a3e;
+            font-size: 14px;
+            text-align: center;
         }
     </style>
 </head>
 <body>
-    <section class="hero">
-        <h1>SIMS1337 SKYLINE</h1>
-        <p class="subtitle">4D City Assets & Graphics for AI Agent Orchestration</p>
+    <div class="stars"></div>
+    
+    <!-- City Skyline -->
+    <div class="skyline-container">
+        <div class="building" style="width: 80px; height: 300px;">
+            <div class="windows" id="win1"></div>
+        </div>
+        <div class="building" style="width: 60px; height: 250px;">
+            <div class="windows" id="win2"></div>
+        </div>
+        <div class="building" style="width: 100px; height: 350px;">
+            <div class="windows" id="win3"></div>
+        </div>
+        <div class="building" style="width: 70px; height: 280px;">
+            <div class="windows" id="win4"></div>
+        </div>
+        <div class="building" style="width: 90px; height: 320px;">
+            <div class="windows" id="win5"></div>
+        </div>
+        <div class="building" style="width: 75px; height: 260px;">
+            <div class="windows" id="win6"></div>
+        </div>
+        <div class="building" style="width: 85px; height: 290px;">
+            <div class="windows" id="win7"></div>
+        </div>
+    </div>
+    
+    <!-- Player Panel -->
+    <div class="player-panel">
+        <h2>🎮 Players</h2>
+        <div class="player">
+            <div class="player-avatar" style="background: #00ff88; color: #00ff88;"></div>
+            <div class="player-info">
+                <div class="player-name">Agent Alpha</div>
+                <div class="player-status">🟢 Active</div>
+            </div>
+        </div>
+        <div class="player">
+            <div class="player-avatar" style="background: #00d9ff; color: #00d9ff;"></div>
+            <div class="player-info">
+                <div class="player-name">Agent Beta</div>
+                <div class="player-status">🟢 Active</div>
+            </div>
+        </div>
+        <div class="player">
+            <div class="player-avatar" style="background: #ffaa00; color: #ffaa00;"></div>
+            <div class="player-info">
+                <div class="player-name">Agent Gamma</div>
+                <div class="player-status">🟡 Warming</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Legend -->
+    <div class="legend">
+        <h3>📋 Legend</h3>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #00ff88; box-shadow: 0 0 10px #00ff88;"></div>
+            <span>Active Agent</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #ff6b6b; box-shadow: 0 0 10px #ff6b6b;"></div>
+            <span>Brute Foundry</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #c77dff; box-shadow: 0 0 10px #c77dff;"></div>
+            <span>A/B Testing Lab</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #ffaa00; box-shadow: 0 0 10px #ffaa00;"></div>
+            <span>Research Lab</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #00d9ff; box-shadow: 0 0 10px #00d9ff;"></div>
+            <span>Tree of Knowledge</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #fff; box-shadow: 0 0 10px #fff;"></div>
+            <span>Secrets Locker</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #ff6b6b; opacity: 0.5; box-shadow: 0 0 10px #ff6b6b;"></div>
+            <span>Hospital</span>
+        </div>
+    </div>
+    
+    <!-- Control Panel -->
+    <div class="controls">
+        <button class="control-btn btn-factory">🏗️ Build Factory</button>
+        <button class="control-btn btn-ablab">🧬 A/B Test Lab</button>
+        <button class="control-btn btn-tree">🌳 Tree of Knowledge</button>
+        <button class="control-btn btn-research">🔬 Research Lab</button>
+        <button class="control-btn btn-secrets">🔒 Secrets Locker</button>
+        <button class="control-btn btn-hospital">🏥 Hospital</button>
+        <button class="control-btn btn-github">📡 GitHub Station</button>
+    </div>
+    
+    <!-- Status Bar -->
+    <div class="status-bar">
+        🎮 Player Grid - 4D City Skyline | Agents Active: 2 | Grid Size: 12x12
+    </div>
+    
+    <script>
+        // Generate random lit windows
+        function generateWindows(containerId) {
+            const container = document.getElementById(containerId);
+            const cols = Math.floor(container.offsetWidth / 11);
+            const rows = Math.floor(container.offsetHeight / 15);
+            
+            for (let i = 0; i < cols * rows; i++) {
+                const win = document.createElement('div');
+                win.className = 'window' + (Math.random() > 0.5 ? ' lit' : '');
+                container.appendChild(win);
+            }
+        }
         
-        <div class="skyline">
-            <div class="building">
-                <div class="windows">
-                    <div class="window"></div><div class="window"></div>
-                    <div class="window"></div><div class="window"></div>
-                    <div class="window"></div><div class="window"></div>
-                    <div class="window"></div><div class="window"></div>
-                </div>
-            </div>
-            <div class="building">
-                <div class="windows">
-                    <div class="window"></div><div class="window"></div>
-                    <div class="window"></div><div class="window"></div>
-                </div>
-            </div>
-            <div class="building">
-                <div class="windows">
-                    <div class="window"></div><div class="window"></div>
-                    <div class="window"></div><div class="window"></div>
-                    <div class="window"></div><div class="window"></div>
-                    <div class="window"></div><div class="window"></div>
-                    <div class="window"></div><div class="window"></div>
-                </div>
-            </div>
-            <div class="building">
-                <div class="windows">
-                    <div class="window"></div><div class="window"></div>
-                    <div class="window"></div><div class="window"></div>
-                    <div class="window"></div><div class="window"></div>
-                </div>
-            </div>
-            <div class="building">
-                <div class="windows">
-                    <div class="window"></div><div class="window"></div>
-                    <div class="window"></div><div class="window"></div>
-                    <div class="window"></div><div class="window"></div>
-                    <div class="window"></div><div class="window"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <section class="stats-grid">
-        <div class="stat-card">
-            <div class="stat-number">87</div>
-            <div class="stat-label">Total Assets</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">5</div>
-            <div class="stat-label">Skyscraper Variants</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">20+</div>
-            <div class="stat-label">Visual Effects</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">500MB</div>
-            <div class="stat-label">Asset Library</div>
-        </div>
-    </section>
-    
-    <section class="asset-showcase">
-        <h2 style="text-align: center; font-size: 3rem; margin-bottom: 50px; text-shadow: 0 0 20px #00d9ff;">Featured Assets</h2>
-        <div class="asset-grid">
-            <div class="asset-item">
-                <div class="asset-preview">🏙️</div>
-                <div class="asset-info">
-                    <h3 class="asset-title">Downtown Neon V1</h3>
-                    <p class="asset-desc">5 skyscrapers with varying heights, animated window lights, neon sign textures, and reflection maps. Perfect for cyberpunk cityscapes.</p>
-                </div>
-            </div>
-            <div class="asset-item">
-                <div class="asset-preview">🌃</div>
-                <div class="asset-info">
-                    <h3 class="asset-title">Night City V2</h3>
-                    <p class="asset-desc">Dark mode optimized skyline with street-level lighting, vehicle light trails, and atmospheric fog effects.</p>
-                </div>
-            </div>
-            <div class="asset-item">
-                <div class="asset-preview">🌅</div>
-                <div class="asset-info">
-                    <h3 class="asset-title">Sunrise Gradient</h3>
-                    <p class="asset-desc">24-hour cycle animation with dynamic sky colors, shadow casting, and time-based atmospheric effects.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <section class="cta-section">
-        <h2 style="font-size: 2.5rem; margin-bottom: 30px;">Ready to Build Your City?</h2>
-        <p style="font-size: 1.2rem; color: #a0a0a0; margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto;">
-            Download the complete asset library and start creating stunning 4D cityscapes for your AI agent orchestration system.
-        </p>
-        <a href="https://github.com/chrisalunlloyd2-sudo/SIMS1337SKY" class="cta-button">🚀 View on GitHub</a>
-    </section>
-    
-    <footer>
-        <p>Created with 💙 by Architect + Aegis Autonomous Foundry</p>
-        <p style="margin-top: 10px; font-size: 0.9rem;">Part of the SIMS1337 Ecosystem</p>
-    </footer>
+        generateWindows('win1');
+        generateWindows('win2');
+        generateWindows('win3');
+        generateWindows('win4');
+        generateWindows('win5');
+        generateWindows('win6');
+        generateWindows('win7');
+        
+        // Button click effects
+        document.querySelectorAll('.control-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert(btn.textContent + '\n\nFeature coming soon!');
+            });
+        });
+    </script>
 </body>
 </html>
