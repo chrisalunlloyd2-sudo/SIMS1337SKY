@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏙️ SIMS1337 SKYLINE - 4D City Assets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: 
+                radial-gradient(circle at 20% 80%, #c77dff 0%, transparent 25%),
+                radial-gradient(circle at 80% 20%, #00d9ff 0%, transparent 25%),
+                radial-gradient(circle at 50% 50%, #1a1a3e 0%, #0a0a1a 100%);
+            animation: gradientShift 10s ease-in-out infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(30deg); }
+        }
+        
+        .skyline {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40vh;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 20px;
+            padding: 0 50px;
+        }
+        
+        .building {
+            background: linear-gradient(180deg, #2a2a4e 0%, #1a1a3e 100%);
+            border: 2px solid #00d9ff;
+            box-shadow: 
+                0 0 20px #00d9ff,
+                inset 0 0 30px rgba(0, 217, 255, 0.3);
+            animation: buildingGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes buildingGlow {
+            from { box-shadow: 0 0 20px #00d9ff, inset 0 0 30px rgba(0, 217, 255, 0.3); }
+            to { box-shadow: 0 0 40px #c77dff, inset 0 0 50px rgba(199, 125, 255, 0.5); }
+        }
+        
+        .building:nth-child(1) { width: 80px; height: 300px; animation-delay: 0s; }
+        .building:nth-child(2) { width: 60px; height: 250px; animation-delay: 0.5s; }
+        .building:nth-child(3) { width: 100px; height: 350px; animation-delay: 1s; }
+        .building:nth-child(4) { width: 70px; height: 280px; animation-delay: 1.5s; }
+        .building:nth-child(5) { width: 90px; height: 320px; animation-delay: 2s; }
+        
+        .windows {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            padding: 10px;
+        }
+        
+        .window {
+            width: 10px;
+            height: 15px;
+            background: #ffaa00;
+            box-shadow: 0 0 10px #ffaa00;
+            animation: windowBlink 2s ease-in-out infinite;
+        }
+        
+        @keyframes windowBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        h1 {
+            font-size: 5rem;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            text-shadow: 
+                0 0 20px #00d9ff,
+                0 0 40px #00d9ff,
+                0 0 60px #00d9ff;
+            animation: titlePulse 2s ease-in-out infinite;
+            z-index: 10;
+        }
+        
+        @keyframes titlePulse {
+            0%, 100% { text-shadow: 0 0 20px #00d9ff, 0 0 40px #00d9ff; }
+            50% { text-shadow: 0 0 40px #c77dff, 0 0 80px #c77dff; }
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #a0a0a0;
+            margin-top: 20px;
+            z-index: 10;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 100px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .stat-card {
+            background: rgba(26, 26, 62, 0.8);
+            border: 2px solid #00d9ff;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 50px rgba(199, 125, 255, 0.5);
+            border-color: #c77dff;
+        }
+        
+        .stat-number {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d9ff, #c77dff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .asset-showcase {
+            padding: 100px 50px;
+            background: rgba(10, 10, 26, 0.5);
+        }
+        
+        .asset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 50px auto 0;
+        }
+        
+        .asset-item {
+            background: rgba(26, 26, 62, 0.6);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #2a2a4e;
+            transition: all 0.3s;
+        }
+        
+        .asset-item:hover {
+            border-color: #00d9ff;
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 217, 255, 0.4);
+        }
+        
+        .asset-preview {
+            height: 200px;
+            background: linear-gradient(135deg, #1a1a3e, #0a0a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+        
+        .asset-info {
+            padding: 20px;
+        }
+        
+        .asset-title {
+            font-size: 1.5rem;
+            color: #00d9ff;
+            margin-bottom: 10px;
+        }
+        
+        .asset-desc {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .cta-section {
+            padding: 100px 50px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a3e 0%, #0a0a1a 100%);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: linear-gradient(135deg, #00d9ff, #c77dff);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(0, 217, 255, 0.5);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 60px rgba(199, 125, 255, 0.8);
+        }
+        
+        footer {
+            padding: 50px;
+            text-align: center;
+            background: #0a0a1a;
+            color: #a0a0a0;
+            border-top: 2px solid #1a1a3e;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <h1>SIMS1337 SKYLINE</h1>
+        <p class="subtitle">4D City Assets & Graphics for AI Agent Orchestration</p>
+        
+        <div class="skyline">
+            <div class="building">
+                <div class="windows">
+                    <div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                </div>
+            </div>
+            <div class="building">
+                <div class="windows">
+                    <div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                </div>
+            </div>
+            <div class="building">
+                <div class="windows">
+                    <div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                </div>
+            </div>
+            <div class="building">
+                <div class="windows">
+                    <div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                </div>
+            </div>
+            <div class="building">
+                <div class="windows">
+                    <div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">87</div>
+            <div class="stat-label">Total Assets</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">5</div>
+            <div class="stat-label">Skyscraper Variants</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Visual Effects</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">500MB</div>
+            <div class="stat-label">Asset Library</div>
+        </div>
+    </section>
+    
+    <section class="asset-showcase">
+        <h2 style="text-align: center; font-size: 3rem; margin-bottom: 50px; text-shadow: 0 0 20px #00d9ff;">Featured Assets</h2>
+        <div class="asset-grid">
+            <div class="asset-item">
+                <div class="asset-preview">🏙️</div>
+                <div class="asset-info">
+                    <h3 class="asset-title">Downtown Neon V1</h3>
+                    <p class="asset-desc">5 skyscrapers with varying heights, animated window lights, neon sign textures, and reflection maps. Perfect for cyberpunk cityscapes.</p>
+                </div>
+            </div>
+            <div class="asset-item">
+                <div class="asset-preview">🌃</div>
+                <div class="asset-info">
+                    <h3 class="asset-title">Night City V2</h3>
+                    <p class="asset-desc">Dark mode optimized skyline with street-level lighting, vehicle light trails, and atmospheric fog effects.</p>
+                </div>
+            </div>
+            <div class="asset-item">
+                <div class="asset-preview">🌅</div>
+                <div class="asset-info">
+                    <h3 class="asset-title">Sunrise Gradient</h3>
+                    <p class="asset-desc">24-hour cycle animation with dynamic sky colors, shadow casting, and time-based atmospheric effects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section">
+        <h2 style="font-size: 2.5rem; margin-bottom: 30px;">Ready to Build Your City?</h2>
+        <p style="font-size: 1.2rem; color: #a0a0a0; margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Download the complete asset library and start creating stunning 4D cityscapes for your AI agent orchestration system.
+        </p>
+        <a href="https://github.com/chrisalunlloyd2-sudo/SIMS1337SKY" class="cta-button">🚀 View on GitHub</a>
+    </section>
+    
+    <footer>
+        <p>Created with 💙 by Architect + Aegis Autonomous Foundry</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">Part of the SIMS1337 Ecosystem</p>
+    </footer>
+</body>
+</html>
